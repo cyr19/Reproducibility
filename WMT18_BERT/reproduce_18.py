@@ -147,13 +147,13 @@ def main():
                               batch_size=args.batch_size,
                               nthreads=4,
                               idf=True,
-                              device='cuda')
+                              device='cpu')
     if args.metric == 'moverscore':
         scorer = MoverScorer(model='bert-base-uncased',
                                    batch_size=args.batch_size,
                                    nthread=4,
                                    idf=True,
-                                   device='cuda',
+                                   device='cpu',
                                    n_gram=1)
     if args.metric == 'baryscore':
         scorer = BaryScoreMetric(use_idfs=True, batch_size=args.batch_size)
